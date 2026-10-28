@@ -1,84 +1,164 @@
 # Meals App 🍽️
 
-A Flutter mobile app for creating and browsing a personal collection of meals. Each meal can include a title, image URL, rating, preparation time, and description. Saved meals are stored locally on the device using SQLite.
+A Flutter meal application that allows users to add and browse their own meals through a clean and simple mobile interface.
 
-## Screenshots
+Each meal includes a title, image URL, rating, preparation time, and description. Meal data is saved locally on the device using SQLite, so users can reopen the app and see their saved meals.
 
-| Home | Add Meal |
-|---|---|
-| ![Home screen](screenshots/home-screen.jpg) | ![Add meal screen](screenshots/add-meal.jpg) |
+---
 
-| Onboarding | Meal Details |
-|---|---|
-| ![Onboarding screen](screenshots/onboarding-next.jpg) | ![Meal details screen](screenshots/meal-details.jpg) |
+## 📱 Screenshots
 
-## Features
+> Screenshots are stored in the `screenshots` folder.
 
-- **Onboarding flow:** Introductory carousel with Next and Skip actions.
-- **First-run state:** `SharedPreferences` remembers whether onboarding has been completed.
-- **Meal collection:** Displays saved meals in a two-column grid.
-- **Add a meal:** Form fields for title, image URL, rating, time, and description, with required-field validation.
-- **Meal details:** Tap a meal card to view its image, title, time, rating, and description.
-- **Local persistence:** SQLite stores meal records on the device.
-- **Navigation:** Named routes are managed with `go_router`.
-- **Responsive sizing:** `flutter_screenutil` is used for screen-based layout measurements.
+| Onboarding Screen | Home Screen |
+|-------------------|-------------|
+| <img src="protifilo\shots\OnboardingScreen.jpeg" width="250" alt="Meals App onboarding screen"> | <img src="protifilo\shots\HomeScreen.jpeg" width="250" alt="Meals App home screen"> |
 
-## Tech Stack
+| Add Meal Screen | Meal Details Screen |
+|-----------------|---------------------|
+| <img src="protifilo\shots\AddMealScreen.jpeg" width="250" alt="Add meal form"> | <img src="protifilo\shots\MealDetailsScreen.jpeg" width="250" alt="Meal details screen"> |
 
-- Flutter and Dart
-- SQLite with `sqflite` and `path`
+| Onboarding - Final Slide |
+|--------------------------|
+| <img src="protifilo\shots\OnboardingScreen.jpeg" width="250" alt="Final onboarding slide"> |
+
+---
+
+## ✨ Features
+
+- Introductory onboarding carousel with Next and Skip actions
+- Remembers onboarding status using `SharedPreferences`
+- Display saved meals in a two-column grid
+- Add a meal with a title, image URL, rating, time, and description
+- Validate required fields in the Add Meal form
+- View meal details on a separate screen
+- Store meal records locally with SQLite
+- Navigate between screens using GoRouter
+- Load meal images from image URLs
+- Responsive sizing with Flutter ScreenUtil
+
+---
+
+## 🛠️ Technologies Used
+
+- Flutter
+- Dart
+- SQLite (`sqflite`)
+- `path`
 - `shared_preferences`
 - `go_router`
 - `flutter_screenutil`
-- `carousel_slider` and `dots_indicator`
-- `google_fonts` (Inter typography)
+- `carousel_slider`
+- `dots_indicator`
+- `google_fonts`
+- `cached_network_image` (declared in `pubspec.yaml`)
 
-## Getting Started
+---
 
-### Requirements
-
-- Flutter SDK compatible with the Dart SDK constraint in `pubspec.yaml` (`^3.11.4`)
-- Android Studio or another configured Flutter development environment
-
-### Run locally
-
-1. Clone this repository.
-2. Open the project directory in a terminal.
-3. Fetch dependencies:
-
-   ```bash
-   flutter pub get
-   ```
-
-4. Connect an emulator or device, then run:
-
-   ```bash
-   flutter run
-   ```
-
-> Keep the project's `assets/images/` directory in place. It is declared in `pubspec.yaml` and contains image assets used by the app. Meal photos are loaded from the image URLs entered in the form, so an internet connection is needed to load those remote images.
-
-## Project Structure
+## 📂 Project Structure
 
 ```text
 lib/
 ├── Core/
-│   ├── DB/                 # SQLite helper and meal data model
-│   ├── Networking/         # Networking-related files
-│   ├── Routing/            # App route definitions and GoRouter setup
-│   └── Styling/            # Theme, colors, text styles, and spacing
+│   ├── Contants/
+│   │   └── constants.dart
+│   ├── DB/
+│   │   ├── db_helper.dart
+│   │   └── task_model.dart
+│   ├── Networking/
+│   │   ├── api_endpoints.dart
+│   │   └── dio_helper.dart
+│   ├── Routing/
+│   │   ├── App_Routes.dart
+│   │   └── router_gen.dart
+│   └── Styling/
+│       ├── Widgets/
+│       │   └── Spacing.dart
+│       ├── app_assets.dart
+│       ├── app_color.dart
+│       ├── app_style.dart
+│       └── app_theme.dart
 ├── Feature/
-│   ├── AddMealScreen/      # Add-meal form and reusable form widgets
-│   ├── DetailsScreen/      # Meal details screen
-│   ├── MainScreen/         # Saved meals grid
-│   └── OnBoardingScreen/   # Onboarding flow and carousel widgets
-└── main.dart               # App entry point
+│   ├── AddMealScreen/
+│   │   ├── Widget/
+│   │   │   ├── CustomButton.dart
+│   │   │   └── CustomTextField.dart
+│   │   └── AddMealScreen.dart
+│   ├── DetailsScreen/
+│   │   └── DetailsScreen.dart
+│   ├── MainScreen/
+│   │   └── MainScreen.dart
+│   └── OnBoardingScreen/
+│       ├── Widgets/
+│       │   ├── Crasoulslider.dart
+│       │   ├── CustomContent.dart
+│       │   └── DotsIndicator.dart
+│       └── OnBoardingScreen.dart
+└── main.dart
 ```
 
-## Data Storage
+---
 
-Meal records are stored locally in a SQLite table named `tasks`. The current form saves the meal title, image URL, rating, time, and description. This is local device storage; the project code provided does not implement cloud synchronization.
+## 🚀 Getting Started
 
-## Screenshots Folder
+To run the project locally:
 
-The `screenshots/` directory contains app captures used by this README. These are separate from the runtime assets under `assets/images/`.
+### 1. Clone the repository
+
+```bash
+git clone <YOUR_REPOSITORY_URL>
+```
+
+### 2. Open the project folder
+
+```bash
+cd meals_app
+```
+
+### 3. Install dependencies
+
+```bash
+flutter pub get
+```
+
+### 4. Run the app
+
+```bash
+flutter run
+```
+
+Make sure Flutter is installed and an Android emulator or physical device is configured.
+
+---
+
+## 💾 Local Storage
+
+The app uses SQLite through `sqflite` to save meal information on the device. The current implementation creates a local table named `tasks` with fields for the meal title, rating, time, description, and image URL. `SharedPreferences` stores whether onboarding has been seen.
+
+Meal images are entered as URLs, so an internet connection is needed to load remote images.
+
+---
+
+## 🖼️ Screenshot File Names
+
+```text
+screenshots/OnboardingScreen.jpg
+screenshots/OnboardingFinalScreen.jpg
+screenshots/HomeScreen.jpg
+screenshots/AddMealScreen.jpg
+screenshots/MealDetailsScreen.jpg
+```
+
+---
+
+## 👨‍💻 Developer
+
+Developed by **Kero Emad**
+
+GitHub: [kero12-eg](https://github.com/kero12-eg)
+
+---
+
+## 📄 License
+
+This project is for learning and portfolio purposes.
