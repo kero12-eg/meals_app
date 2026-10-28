@@ -18,7 +18,7 @@ class Mainscreen extends StatefulWidget {
 
 class _MainscreenState extends State<Mainscreen> {
   final DbHelper dbHelper = DbHelper.instance;
- 
+
   late Future<List<TaskModel>> mealsFuture;
 
   @override
@@ -62,10 +62,7 @@ class _MainscreenState extends State<Mainscreen> {
 
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 12.5.w),
-            child: Text(
-              "Your Food",
-              style: AppStyle.headlinestyle,
-            ),
+            child: Text("Your Food", style: AppStyle.headlinestyle),
           ),
 
           Spacing(height: 25.h),
@@ -75,21 +72,15 @@ class _MainscreenState extends State<Mainscreen> {
               future: mealsFuture,
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(
-                    child: CircularProgressIndicator(),
-                  );
+                  return const Center(child: CircularProgressIndicator());
                 }
 
                 if (snapshot.hasError) {
-                  return Center(
-                    child: Text(snapshot.error.toString()),
-                  );
+                  return Center(child: Text(snapshot.error.toString()));
                 }
 
                 if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                  return const Center(
-                    child: Text("No Data"),
-                  );
+                  return const Center(child: Text("No Data"));
                 }
 
                 final meals = snapshot.data!;
@@ -108,7 +99,7 @@ class _MainscreenState extends State<Mainscreen> {
                       final TaskModel meal = meals[index];
 
                       return InkWell(
-                        onTap: (){
+                        onTap: () {
                           context.pushNamed(AppRoutes.deditmeal, extra: meal);
                         },
                         child: Column(
@@ -128,18 +119,18 @@ class _MainscreenState extends State<Mainscreen> {
                                 );
                               },
                             ),
-                        
+
                             Spacing(height: 8.h),
-                        
+
                             Text(
                               meal.title ?? '',
                               style: AppStyle.headlinestyle,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
-                        
+
                             Spacing(height: 6.h),
-                        
+
                             Row(
                               children: [
                                 Icon(
@@ -147,24 +138,24 @@ class _MainscreenState extends State<Mainscreen> {
                                   color: AppColor.primaryColor,
                                   size: 18.sp,
                                 ),
-                        
+
                                 Spacing(width: 3.w),
-                        
+
                                 Text(
                                   meal.rate?.toString() ?? '0.0',
                                   style: AppStyle.headlinestyle,
                                 ),
-                        
+
                                 Spacing(width: 20.w),
-                        
+
                                 Icon(
                                   Icons.timer,
                                   color: AppColor.primaryColor,
                                   size: 18.sp,
                                 ),
-                        
+
                                 Spacing(width: 3.w),
-                        
+
                                 Expanded(
                                   child: Text(
                                     meal.time ?? '',
@@ -201,10 +192,7 @@ class _MainscreenState extends State<Mainscreen> {
                   borderRadius: BorderRadius.circular(100.r),
                   side: BorderSide(color: AppColor.primaryColor),
                 ),
-                child: Icon(
-                  Icons.add,
-                  color: AppColor.primaryColor,
-                ),
+                child: Icon(Icons.add, color: AppColor.primaryColor),
               ),
               Spacing(width: 15.w),
             ],
