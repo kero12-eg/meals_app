@@ -18,10 +18,6 @@ Each meal includes a title, image URL, rating, preparation time, and description
 |-----------------|---------------------|
 | <img src="protifilo\shots\AddMealScreen.jpeg" width="250" alt="Add meal form"> | <img src="protifilo\shots\MealDetailsScreen.jpeg" width="250" alt="Meal details screen"> |
 
-| Onboarding - Final Slide |
-|--------------------------|
-| <img src="protifilo\shots\OnboardingScreen.jpeg" width="250" alt="Final onboarding slide"> |
-
 ---
 
 ## ✨ Features
@@ -142,18 +138,17 @@ Meal images are entered as URLs, so an internet connection is needed to load rem
 ## 🖼️ Screenshot File Names
 
 ```text
-screenshots/OnboardingScreen.jpg
-screenshots/OnboardingFinalScreen.jpg
-screenshots/HomeScreen.jpg
-screenshots/AddMealScreen.jpg
-screenshots/MealDetailsScreen.jpg
+protifilo\shots\OnboardingScreen.jpeg
+protifilo\shots\HomeScreen.jpeg
+protifilo\shots\AddMealScreen.jpeg
+protifilo\shots\MealDetailsScreen.jpeg
 ```
 
 ---
 
 ## 👨‍💻 Developer
 
-Developed by **Kero Emad**
+Developed by **Kirolos Emad**
 
 GitHub: [kero12-eg](https://github.com/kero12-eg)
 
