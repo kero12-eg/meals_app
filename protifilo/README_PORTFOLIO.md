@@ -153,7 +153,7 @@ protifilo/shots/MealDetailsScreen.jpeg
 
 ## 👨‍💻 Developer
 
-Developed by **Kero Emad**
+Developed by **Kirolos Emad**
 
 GitHub: [kero12-eg](https://github.com/kero12-eg)
 
