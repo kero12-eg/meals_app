@@ -29,7 +29,8 @@ class _OnboardingscreenState extends State<Onboardingscreen> {
             bottom: 40.h,
             child: Container(
               height: 400.h,
-              width: 311.h,
+              width: double.infinity,
+              clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
                 color: AppColor.primaryColor.withOpacity(0.9),
                 borderRadius: BorderRadius.circular(48.r),
